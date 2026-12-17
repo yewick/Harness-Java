@@ -15,9 +15,20 @@
     <description>共享类型与插件 SPI 契约层：消息/工具模型、插件生命周期契约。不依赖任何内部模块。</description>
 
     <dependencies>
+        <!-- 插件基类 AbstractHarnessPlugin 装配命名 Logger 使用；版本由父 pom BOM 仲裁 -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- 测试日志绑定：仅 test classpath 生效，让 slf4j-api 的日志真正输出 -->
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>
